@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>乐居家选 - 家居用品商城</title>
+<style>
+  :root{--primary:#9a6a41;--primary-dark:#7c5330;--accent:#c99a63;--bg:#f4efe7;--card:#fff;--soft:#f0e7d9;--text:#2e2923;--muted:#9a8f80;--line:#eae1d3;--red:#bc5a41;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--text);}
+  a{text-decoration:none;color:inherit;cursor:pointer;}
+  .topbar{background:transparent;color:var(--muted);font-size:13px;}
+  .topbar-inner{max-width:1200px;margin:0 auto;padding:10px 20px;display:flex;justify-content:flex-end;align-items:center;gap:18px;}
+  .topbar a{color:var(--muted);}
+  .topbar a:hover{color:var(--primary);}
+  header{background:var(--card);border-bottom:1px solid var(--line);}
+  .header-inner{max-width:1200px;margin:0 auto;padding:20px 20px;display:flex;align-items:center;gap:30px;}
+  .logo{display:flex;align-items:center;gap:12px;}
+  .logo-badge{width:44px;height:44px;border-radius:12px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;}
+  .logo-text{line-height:1.2;}
+  .logo-text .name{font-size:22px;font-weight:700;color:var(--text);white-space:nowrap;}
+  .logo-text .name span{color:var(--primary);}
+  .logo-text .en{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;}
+  .search{flex:1;display:flex;max-width:520px;}
+  .search input{flex:1;border:1px solid var(--line);background:#faf7f1;border-right:none;border-radius:999px 0 0 999px;padding:11px 16px;font-size:15px;outline:none;}
+  .search input:focus{border-color:var(--accent);}
+  .search button{background:var(--primary);color:#fff;border:none;border-radius:0 999px 999px 0;padding:0 28px;font-size:15px;cursor:pointer;}
+  .search button:hover{background:var(--primary-dark);}
+  .header-actions{display:flex;gap:20px;font-size:13px;}
+  .header-actions a{display:flex;flex-direction:column;align-items:center;color:var(--muted);}
+  .header-actions a.active{color:var(--primary);}
+  .header-actions .ic{font-size:20px;}
+  nav{background:var(--card);border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;flex-wrap:wrap;}
+  .nav-inner a{color:var(--text);padding:14px 22px;font-size:15px;position:relative;}
+  .nav-inner a:hover{color:var(--primary);}
+  .nav-inner a.on{color:var(--primary);font-weight:600;}
+  .nav-inner a.on::after{content:"";position:absolute;left:22px;right:22px;bottom:0;height:2px;background:var(--primary);}
+  .wrap{max-width:1200px;margin:0 auto;padding:24px 20px;min-height:60vh;}
+  .crumb{font-size:14px;color:var(--muted);margin-bottom:16px;}
+  .crumb a{color:var(--primary);}
+  .section-title{margin:32px 0 18px;}
+  .section-title .en{font-size:12px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:6px;}
+  .section-title .zh{font-size:22px;font-weight:700;color:var(--text);}
+  .banner{border-radius:22px;background:var(--card);box-shadow:0 10px 30px rgba(120,90,50,.08);padding:48px 44px;display:flex;justify-content:space-between;align-items:center;gap:30px;overflow:hidden;}
+  .banner .en{font-size:12px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:14px;}
+  .banner h2{font-size:32px;margin-bottom:14px;color:var(--text);line-height:1.35;}
+  .banner p{color:var(--muted);font-size:15px;max-width:420px;line-height:1.8;}
+  .banner .tag{font-size:72px;}
+  .banner .btns{margin-top:26px;display:flex;gap:14px;flex-wrap:wrap;}
+  .banner .pill{padding:12px 28px;border-radius:999px;font-size:15px;cursor:pointer;border:1px solid var(--primary);}
+  .banner .pill.primary{background:var(--primary);color:#fff;}
+  .banner .pill.primary:hover{background:var(--primary-dark);}
+  .banner .pill.ghost{background:#fff;color:var(--primary);}
+  .cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+  .cat{background:var(--card);border-radius:16px;padding:28px 10px;text-align:center;cursor:pointer;transition:.2s;border:1px solid var(--line);}
+  .cat:hover{box-shadow:0 10px 24px rgba(120,90,50,.12);transform:translateY(-3px);border-color:var(--accent);}
+  .cat .ic{font-size:34px;}
+  .cat .name{margin-top:10px;font-size:15px;color:var(--text);}
+  .goods{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .goods-card{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);transition:.2s;}
+  .goods-card:hover{box-shadow:0 10px 24px rgba(120,90,50,.12);transform:translateY(-3px);}
+  .goods-img{height:160px;display:flex;align-items:center;justify-content:center;background:var(--soft);}
+  .goods-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .goods-body{padding:16px;}
+  .goods-name{font-size:15px;margin-bottom:8;height:42px;overflow:hidden;color:var(--text);}
+  .goods-price{color:var(--red);font-size:18px;font-weight:700;}
+  .goods-price small{font-size:12px;color:var(--muted);font-weight:400;}
+  .goods-btn{margin-top:10px;width:100%;background:var(--primary);color:#fff;border:none;border-radius:999px;padding:9px 0;cursor:pointer;font-size:14px;}
+  .goods-btn:hover{background:var(--primary-dark);}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 6px 20px rgba(120,90,50,.06);}
+  .detail{display:flex;gap:40px;flex-wrap:wrap;}
+  .d-img{width:320px;height:320px;background:var(--soft);border-radius:16px;display:flex;align-items:center;justify-content:center;}
+  .d-img img{width:100%;height:100%;object-fit:cover;border-radius:16px;}
+  .d-info{flex:1;min-width:280px;}
+  .d-name{font-size:24px;font-weight:700;margin-bottom:16px;}
+  .d-price{color:var(--red);font-size:30px;font-weight:700;margin-bottom:20px;}
+  .d-desc{color:#555;line-height:1.8;margin-bottom:24px;}
+  .qty{display:flex;align-items:center;gap:10px;margin-bottom:26px;}
+  .qty button{width:32px;height:32px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:16px;}
+  .qty input{width:56px;height:32px;text-align:center;border:1px solid var(--line);border-radius:8px;}
+  .btns{display:flex;gap:16px;flex-wrap:wrap;}
+  .btns button{padding:13px 34px;border:none;border-radius:999px;font-size:16px;cursor:pointer;}
+  .btn-cart{background:#fff;color:var(--primary);border:1px solid var(--primary)!important;}
+  .btn-buy{background:var(--primary);color:#fff;}
+  .btn-buy:hover{background:var(--primary-dark);}
+  table{width:100%;border-collapse:collapse;}
+  th,td{padding:14px 10px;border-bottom:1px solid var(--line);text-align:center;}
+  th{color:var(--muted);font-weight:600;}
+  .p-name{text-align:left;}
+  .mini{width:44px;height:44px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:8px;}
+  .del{color:var(--red);cursor:pointer;border:none;background:none;}
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:24px;flex-wrap:wrap;gap:12px;}
+  .total{font-size:18px;}
+  .total b{color:var(--red);font-size:24px;}
+  .checkout{background:var(--primary);color:#fff;border:none;border-radius:999px;padding:13px 40px;font-size:16px;cursor:pointer;}
+  .checkout:hover{background:var(--primary-dark);}
+  .empty{text-align:center;color:var(--muted);padding:50px 0;}
+  .empty a{color:var(--primary);}
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:24px;}
+  .form-row{margin-bottom:16px;}
+  .form-row label{display:block;font-size:14px;margin-bottom:6px;color:#555;}
+  .form-row input,.form-row textarea{width:100%;padding:11px 14px;border:1px solid var(--line);background:#faf7f1;border-radius:12px;font-size:15px;outline:none;font-family:inherit;}
+  .form-row input:focus,.form-row textarea:focus{border-color:var(--accent);}
+  .item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);}
+  .summary .line{display:flex;justify-content:space-between;margin-bottom:12px;}
+  .grand{font-size:18px;font-weight:700;}
+  .grand b{color:var(--red);font-size:24px;}
+  .submit{width:100%;background:var(--primary);color:#fff;border:none;border-radius:999px;padding:14px;font-size:16px;cursor:pointer;margin-top:16px;}
+  .submit:hover{background:var(--primary-dark);}
+  .auth{max-width:420px;margin:40px auto;}
+  .auth h2{text-align:center;margin-bottom:24px;}
+  .auth .btn{width:100%;background:var(--primary);color:#fff;border:none;border-radius:999px;padding:13px;font-size:16px;cursor:pointer;}
+  .auth .btn:hover{background:var(--primary-dark);}
+  .auth .tip{text-align:center;margin-top:16px;font-size:14px;color:var(--muted);}
+  .auth .tip a{color:var(--primary);}
+  .order-head{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:14px;flex-wrap:wrap;gap:6px;}
+  .status{color:var(--primary);font-weight:600;}
+  .msg{border-bottom:1px dashed var(--line);padding:14px 0;}
+  .msg .meta{font-size:13px;color:var(--muted);margin-bottom:6px;}
+  .msg .content{font-size:15px;line-height:1.7;}
+  .about p{margin-bottom:14px;color:#444;line-height:1.9;}
+  .contact{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+  .stat-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;}
+  .stat-card .label{font-size:13px;color:var(--muted);margin-bottom:8px;}
+  .stat-card .num{font-size:26px;font-weight:700;color:var(--primary);}
+  .stat-card .num small{font-size:13px;color:var(--muted);font-weight:400;margin-left:4px;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;}
+  .rank-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;gap:10px;}
+  .cat-bar{margin:12px 0;}
+  .cat-bar .cat-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
+  .cat-bar .track{height:8px;background:var(--soft);border-radius:999px;overflow:hidden;}
+  .cat-bar .fill{height:100%;background:var(--accent);border-radius:999px;}
+  .mini-table{width:100%;font-size:13px;}
+  @media(max-width:900px){.stat-grid{grid-template-columns:repeat(2,1fr);}.two-col{grid-template-columns:1fr;}}
+  footer{background:#ece3d5;}color:var(--muted);margin-top:40px;}
+  .footer-inner{max-width:1200px;margin:0 auto;padding:28px 20px;display:flex;justify-content:space-between;font-size:13px;flex-wrap:wrap;gap:10px;}
+  footer a{color:var(--muted);}
+  footer a:hover{color:var(--primary);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="#/login">登录</a><a href="#/register">注册</a><a href="#/cart">购物车</a>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="#/home" class="logo">
+      <span class="logo-badge">乐</span>
+      <span class="logo-text"><span class="name">乐居<span>家选</span></span><span class="en">Home Living</span></span>
+    </a>
+    <div class="search">
+      <input type="text" id="kw" placeholder="搜索收纳、厨具、床品…" onkeydown="if(event.key==='Enter')doSearch()">
+      <button onclick="doSearch()">搜索</button>
+    </div>
+    <div class="header-actions">
+      <a href="#/home" class="active"><span class="ic">🏠</span>首页</a>
+      <a href="#/orders"><span class="ic">📦</span>我的订单</a>
+      <a href="#/cart"><span class="ic">🛒</span>购物车</a>
+      <a href="#/message"><span class="ic">✉️</span>在线留言</a>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner" id="nav">
+    <a href="#/home">首页</a>
+    <a href="#/list?cat=shouna">收纳整理</a>
+    <a href="#/list?cat=chufang">厨房用具</a>
+    <a href="#/list?cat=chuangpin">床品布艺</a>
+    <a href="#/list?cat=zhuangshi">家居装饰</a>
+    <a href="#/stats">经营数据</a>
+    <a href="#/about">关于我们</a>
+  </div>
+</nav>
+
+<div class="wrap" id="app"></div>
+
+<footer>
+  <div class="footer-inner">
+    <div><a href="#/about">关于我们</a>　<a href="#/message">联系我们</a>　<a href="#/message">在线留言</a></div>
+    <div>© 2026 乐居家选家居用品商城 · 综合创新实践实训项目</div>
+  </div>
+</footer>
+
+<script>
+/* ============ 数据 ============ */
+const GOODS=[
+  {id:1,cat:'shouna',icon:'🗄️',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ch7ZbkOwJou7sNxYFdYc0A5Pnxc',name:'多层抽屉收纳柜 桌面杂物整理盒',price:59.9,desc:'多层分类，桌面杂物一目了然，塑料材质轻便耐用，适合办公桌、梳妆台、厨房台面收纳杂物。'},
+  {id:2,cat:'shouna',icon:'🧺',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/C9bMbkEubopYidxt5Awc3EA3nac',name:'折叠收纳箱 衣物被子储物箱',price:49.0,desc:'可折叠设计，换季衣物被子收纳方便，带透气提手，不用时可压扁收纳不占空间。'},
+  {id:3,cat:'shouna',icon:'🗂️',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M1s2bBXSdoMoZ6xYLx6cYPMUnNc',name:'衣柜分隔收纳盒 袜子内衣整理格',price:29.9,desc:'分格设计，袜子内衣分类收纳，可按需拼接组合，让衣柜更整齐。'},
+  {id:4,cat:'chufang',icon:'🍳',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Uc7Wb8OKPozoilxRVewcij6anob',name:'不粘炒锅 家用平底煎锅',price:129.0,desc:'不粘涂层，少油烟，电磁炉燃气灶通用，适合日常炒菜煎蛋。'},
+  {id:5,cat:'chufang',icon:'🥣',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WcW0bRIj1o5fSXxK36GcrXbMnDf',name:'陶瓷餐具套装 家用碗盘碟组合',price:89.0,desc:'简约白瓷，碗盘碟成套，微波炉适用，适合三口之家日常用餐。'},
+  {id:6,cat:'chufang',icon:'🍴',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NZRJbAwIro1Jjfxj4xkc6Pyfn5f',name:'不锈钢厨具七件套 锅铲汤勺',price:39.9,desc:'锅铲、汤勺、漏勺等七件套，防锈耐用，带挂孔便于收纳。'},
+  {id:7,cat:'chuangpin',icon:'🛏️',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KK60bajiBooHgNxeUhncOgKfn4n',name:'纯棉四件套 床上用品床单被套',price:159.0,desc:'亲肤纯棉，透气舒适，多花色可选，适合双人床。'},
+  {id:8,cat:'chuangpin',icon:'🛋️',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B83fbXRa2o72cTxxRvacKXYKnLg',name:'北欧风抱枕套 沙发靠垫套',price:25.0,desc:'简约素色，沙发床头点缀，含隐形拉链，不含芯。'},
+  {id:9,cat:'chuangpin',icon:'🧶',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LGMKbADfDocOShxjqcacDRWenIB',name:'珊瑚绒毛巾 吸水洗脸巾两条装',price:19.9,desc:'柔软吸水，洗脸擦手两用，速干不掉毛。'},
+  {id:10,cat:'zhuangshi',icon:'🖼️',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CDahbd1T7oOkwBxUbbZcatfdnkc',name:'ins风装饰画 客厅卧室挂画',price:39.0,desc:'简约画面，墙面点缀，含挂钉安装方便。'},
+  {id:11,cat:'zhuangshi',icon:'🪴',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JPgfbw1yloZdcsxRli8cC54xnYe',name:'仿真绿植盆栽 桌面装饰摆件',price:29.9,desc:'无需浇水打理，为房间增添生机，摆放于书桌、窗台。'},
+  {id:12,cat:'zhuangshi',icon:'💡',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Mhy7bXLbboGIJLxVrDOcsnwknJf',name:'北欧小夜灯 卧室氛围灯',price:35.0,desc:'暖光柔光，床头起夜照明，USB 供电。'}
+];
+const CATNAME={shouna:'收纳整理',chufang:'厨房用具',chuangpin:'床品布艺',zhuangshi:'家居装饰'};
+
+/* ============ 本地存储 ============ */
+const store={
+  get(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}},
+  set(k,v){localStorage.setItem(k,JSON.stringify(v));}
+};
+const getCart=()=>store.get('leju_cart',[]);
+const saveCart=c=>store.set('leju_cart',c);
+function getVid(){let v=store.get('leju_vid','');if(!v){v='V'+Date.now()+Math.floor(Math.random()*100000);store.set('leju_vid',v);}return v;}
+function curUser(){return store.get('leju_login',null);}
+async function fetchIP(){
+  if(store.get('leju_ip',''))return;
+  const sources=['https://ipapi.co/json/','https://api.ip.sb/geoip','https://ifconfig.me/ip'];
+  for(const u of sources){
+    try{
+      const r=await fetch(u,{cache:'no-store'});
+      const t=await r.text();
+      let ip='';
+      try{const j=JSON.parse(t);ip=j.ip||j.query||'';}catch(e){ip=t.trim();}
+      if(ip&&/^[0-9a-zA-Z.:]+$/.test(ip)){store.set('leju_ip',ip);return;}
+    }catch(e){}
+  }
+  store.set('leju_ip','本地访问');
+}
+function track(event,page,gid){
+  const visits=store.get('leju_visits',[]);
+  const u=curUser();
+  visits.push({time:new Date().toLocaleString('zh-CN'),vid:getVid(),user:u?u.name:'游客',ip:store.get('leju_ip','获取中'),page:page||'',event,gid:gid||null});
+  if(visits.length>2000)visits.splice(0,visits.length-2000);
+  store.set('leju_visits',visits);
+  if(event==='查看商品'&&gid){const c=store.get('leju_clicks',{});c[gid]=(c[gid]||0)+1;store.set('leju_clicks',c);}
+}
+
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function parseHash(){
+  const h=location.hash.replace(/^#\//,'')||'home';
+  const [path,qs]=h.split('?');
+  const params={};
+  if(qs)new URLSearchParams(qs).forEach((v,k)=>params[k]=v);
+  return {path,params};
+}
+
+/* ============ 视图渲染 ============ */
+const app=document.getElementById('app');
+
+function vHome(){
+  const hot=GOODS.slice(0,8);
+  app.innerHTML=`
+    <div class="banner">
+      <div>
+        <div class="en">Home Living Collection</div>
+        <h2>精选居家好物<br>让生活更有质感</h2>
+        <p>高性价比家居用品，收纳、厨具、床品、装饰一站购齐，慢慢挑出属于自己的舒适小窝。</p>
+        <div class="btns">
+          <a class="pill primary" href="#/list">开始挑选</a>
+          <a class="pill ghost" href="#/about">了解我们</a>
+        </div>
+      </div>
+      <div class="tag">🛋️</div>
+    </div>
+    <div class="section-title"><div class="en">Categories</div><div class="zh">商品分类</div></div>
+    <div class="cats">
+      ${Object.keys(CATNAME).map(c=>`
+        <div class="cat" onclick="go('list?cat=${c}')"><div class="ic">${GOODS.find(g=>g.cat===c).icon}</div><div class="name">${CATNAME[c]}</div></div>`).join('')}
+      <div class="cat" onclick="go('list')"><div class="ic">✨</div><div class="name">全部商品</div></div>
+    </div>
+    <div class="section-title"><div class="en">Popular</div><div class="zh">热门推荐</div></div>
+    <div class="goods">${hot.map(goodsCard).join('')}</div>`;
+}
+
+function goodsCard(g){
+  return `<div class="goods-card">
+    <div class="goods-img"><img src="${g.img}" alt="${esc(g.name)}"></div>
+    <div class="goods-body">
+      <div class="goods-name">${esc(g.name)}</div>
+      <div class="goods-price">¥${g.price.toFixed(2)} <small>包邮</small></div>
+      <button class="goods-btn" onclick="go('detail?id=${g.id}')">查看详情</button>
+    </div></div>`;
+}
+
+function vList(params){
+  let list=GOODS.slice();
+  const cat=params.cat, kw=params.kw;
+  let crumb='全部商品';
+  if(cat){list=list.filter(g=>g.cat===cat);crumb=CATNAME[cat]||'全部商品';}
+  if(kw){list=list.filter(g=>g.name.includes(kw));crumb='搜索：“'+kw+'”';}
+  app.innerHTML=`
+    <div class="crumb"><a href="#/home">首页</a> / <span>${esc(crumb)}</span></div>
+    <div class="goods">${list.length?list.map(goodsCard).join(''):'<div class="empty">没有找到相关商品</div>'}</div>`;
+}
+
+function vDetail(params){
+  const g=GOODS.find(x=>x.id===Number(params.id))||GOODS[0];
+  app.innerHTML=`
+    <div class="crumb"><a href="#/home">首页</a> / <a href="#/list">商品列表</a> / 商品详情</div>
+    <div class="box detail">
+      <div class="d-img"><img src="${g.img}" alt="${esc(g.name)}"></div>
+      <div class="d-info">
+        <div class="d-name">${esc(g.name)}</div>
+        <div class="d-price">¥${g.price.toFixed(2)}</div>
+        <div class="d-desc">${esc(g.desc)}</div>
+        <div class="qty">
+          <button onclick="chgQty(-1)">−</button>
+          <input id="qty" value="1" readonly>
+          <button onclick="chgQty(1)">＋</button>
+        </div>
+        <div class="btns">
+          <button class="btn-cart" onclick="addCart(${g.id})">加入购物车</button>
+          <button class="btn-buy" onclick="buyNow(${g.id})">立即购买</button>
+        </div>
+      </div>
+    </div>`;
+  track('查看商品','detail',g.id);
+  window._qty=1;
+}
+function chgQty(n){window._qty=Math.max(1,(window._qty||1)+n);document.getElementById('qty').value=window._qty;}
+
+function vCart(){
+  const cart=getCart();
+  if(cart.length===0){
+    app.innerHTML=`<div class="box"><div class="empty">购物车还是空的，去 <a href="#/home">首页逛逛</a> 吧</div></div>`;return;
+  }
+  let total=0;cart.forEach(x=>total+=x.price*x.qty);
+  app.innerHTML=`<div class="box">
+    <table>
+      <tr><th>商品</th><th>单价</th><th>数量</th><th>小计</th><th>操作</th></tr>
+      ${cart.map(x=>`<tr>
+        <td class="p-name"><img class="mini" src="${x.img}" alt="">${esc(x.name)}</td>
+        <td>¥${x.price.toFixed(2)}</td>
+        <td class="qty"><button onclick="chg(${x.id},-1)">−</button><input value="${x.qty}" readonly><button onclick="chg(${x.id},1)">＋</button></td>
+        <td>¥${(x.price*x.qty).toFixed(2)}</td>
+        <td><button class="del" onclick="del(${x.id})">删除</button></td>
+      </tr>`).join('')}
+    </table>
+    <div class="foot">
+      <a href="#/list" style="color:var(--primary);">继续购物</a>
+      <div><span class="total">合计：<b>¥${total.toFixed(2)}</b></span>
+      <button class="checkout" onclick="go('order')">去结算</button></div>
+    </div></div>`;
+}
+function chg(id,n){const c=getCart();const x=c.find(v=>v.id===id);x.qty=Math.max(1,x.qty+n);saveCart(c);vCart();}
+function del(id){saveCart(getCart().filter(v=>v.id!==id));vCart();}
+
+function vOrder(){
+  const cart=getCart();
+  if(cart.length===0){app.innerHTML='<div class="box"><div class="empty">购物车为空</div></div>';return;}
+  let total=0;cart.forEach(x=>total+=x.price*x.qty);
+  app.innerHTML=`<div class="grid">
+    <div class="box">
+      <h3>收货信息</h3>
+      <div class="form-row"><label>收货人姓名</label><input id="name" placeholder="请输入姓名"></div>
+      <div class="form-row"><label>联系电话</label><input id="phone" placeholder="请输入手机号"></div>
+      <div class="form-row"><label>收货地址</label><textarea id="addr" rows="3" placeholder="请输入详细收货地址"></textarea></div>
+      <h3 style="margin-top:24px;">订单商品</h3>
+      ${cart.map(x=>`<div class="item"><span><img class="mini" src="${x.img}" alt="">${esc(x.name)} × ${x.qty}</span><span>¥${(x.price*x.qty).toFixed(2)}</span></div>`).join('')}
+    </div>
+    <div class="box summary">
+      <h3>订单摘要</h3>
+      <div class="line"><span>商品金额</span><span>¥${total.toFixed(2)}</span></div>
+      <div class="line"><span>运费</span><span>免运费</span></div>
+      <div class="line grand"><span>合计</span><b>¥${total.toFixed(2)}</b></div>
+      <button class="submit" onclick="submitOrder()">提交订单</button>
+    </div></div>`;
+}
+function submitOrder(){
+  const name=document.getElementById('name').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const addr=document.getElementById('addr').value.trim();
+  if(!name||!phone||!addr){alert('请完整填写收货信息');return;}
+  const cart=getCart();let total=0;cart.forEach(x=>total+=x.price*x.qty);
+  const orders=store.get('leju_orders',[]);
+  const lu=curUser();
+  orders.unshift({no:'LJ'+Date.now(),time:new Date().toLocaleString('zh-CN'),name,phone,addr,items:cart,total,status:'待发货',vid:getVid(),user:lu?lu.name:name});
+  store.set('leju_orders',orders);saveCart([]);
+  track('提交订单','order');
+  alert('订单提交成功！');go('orders');
+}
+
+function vOrders(){
+  const orders=store.get('leju_orders',[]);
+  if(orders.length===0){app.innerHTML='<div class="box"><div class="empty">暂无订单，去 <a href="#/home">首页选购</a> 吧</div></div>';return;}
+  app.innerHTML=orders.map(o=>`<div class="box" style="margin-bottom:18px;">
+    <div class="order-head"><span>订单号：${o.no}　下单时间：${o.time}</span><span class="status">${o.status}</span></div>
+    <div style="font-size:14px;color:#555;margin-bottom:10px;">收货人：${esc(o.name)}　${esc(o.phone)}　${esc(o.addr)}</div>
+    ${o.items.map(x=>`<div class="item"><span><img class="mini" src="${x.img}" alt="">${esc(x.name)} × ${x.qty}</span><span>¥${(x.price*x.qty).toFixed(2)}</span></div>`).join('')}
+    <div class="foot" style="margin-top:14px;"><span></span><span style="font-weight:700;color:var(--red);">合计 ¥${o.total.toFixed(2)}</span></div>
+  </div>`).join('');
+}
+
+function vLogin(){
+  app.innerHTML=`<div class="box auth">
+    <h2>会员登录</h2>
+    <div class="form-row"><label>账号</label><input id="account" placeholder="请输入账号 / 手机号"></div>
+    <div class="form-row"><label>密码</label><input id="pwd" type="password" placeholder="请输入密码"></div>
+    <button class="btn" onclick="login()">登 录</button>
+    <div class="tip">还没有账号？<a href="#/register">立即注册</a></div>
+  </div>`;
+}
+function login(){
+  const a=document.getElementById('account').value.trim(),p=document.getElementById('pwd').value.trim();
+  if(!a||!p){alert('请输入账号和密码');return;}
+  const users=store.get('leju_users',[]);
+  const u=users.find(x=>x.account===a);
+  if(!u||u.pwd!==p){alert('账号或密码不正确（未注册请先注册）');return;}
+  store.set('leju_login',u);track('登录','login');alert('登录成功，欢迎回来，'+u.name);go('home');
+}
+
+function vRegister(){
+  app.innerHTML=`<div class="box auth">
+    <h2>会员注册</h2>
+    <div class="form-row"><label>昵称</label><input id="name" placeholder="请输入昵称"></div>
+    <div class="form-row"><label>账号</label><input id="account" placeholder="请设置登录账号"></div>
+    <div class="form-row"><label>密码</label><input id="pwd" type="password" placeholder="请设置密码"></div>
+    <div class="form-row"><label>确认密码</label><input id="pwd2" type="password" placeholder="请再次输入密码"></div>
+    <button class="btn" onclick="register()">注 册</button>
+    <div class="tip">已有账号？<a href="#/login">去登录</a></div>
+  </div>`;
+}
+function register(){
+  const name=document.getElementById('name').value.trim(),account=document.getElementById('account').value.trim();
+  const pwd=document.getElementById('pwd').value.trim(),pwd2=document.getElementById('pwd2').value.trim();
+  if(!name||!account||!pwd){alert('请填写完整信息');return;}
+  if(pwd!==pwd2){alert('两次输入的密码不一致');return;}
+  const users=store.get('leju_users',[]);
+  if(users.find(x=>x.account===account)){alert('该账号已存在');return;}
+  users.push({name,account,pwd});store.set('leju_users',users);
+  track('注册','register');
+  alert('注册成功，请登录');go('login');
+}
+
+function vMessage(){
+  const msgs=store.get('leju_msgs',[]);
+  app.innerHTML=`<div class="box">
+    <h3>在线留言</h3>
+    <div class="form-row"><label>姓名</label><input id="name" placeholder="请输入您的姓名"></div>
+    <div class="form-row"><label>联系方式</label><input id="contact" placeholder="手机号 / 邮箱（选填）"></div>
+    <div class="form-row"><label>留言内容</label><textarea id="content" rows="4" placeholder="请输入您的建议、咨询或反馈"></textarea></div>
+    <button class="checkout" onclick="addMsg()">提交留言</button>
+    <div style="margin-top:24px;" id="msgList">
+      ${msgs.map(m=>`<div class="msg"><div class="meta">${esc(m.name)}　${m.time}</div><div class="content">${esc(m.content)}</div></div>`).join('')||'<div class="empty">暂无留言</div>'}
+    </div></div>`;
+}
+function addMsg(){
+  const name=document.getElementById('name').value.trim(),contact=document.getElementById('contact').value.trim(),content=document.getElementById('content').value.trim();
+  if(!name||!content){alert('请填写姓名和留言内容');return;}
+  const msgs=store.get('leju_msgs',[]);
+  msgs.unshift({name,contact,content,time:new Date().toLocaleString('zh-CN')});
+  store.set('leju_msgs',msgs);vMessage();alert('留言提交成功');
+}
+
+function vAbout(){
+  app.innerHTML=`<div class="box about">
+    <h2>关于乐居家选</h2>
+    <p>乐居家选是一家面向大众消费群体的 B2C 家居用品商城，围绕居家生活提供收纳整理、厨房用具、床品布艺、家居装饰等商品，致力于为年轻上班族、新婚家庭、租房人群和注重居家品质的消费者，提供品类清晰、选购便捷、价格亲民的线上购物体验。</p>
+    <p>本站以“精选家居用品、侧重实用性价比”为定位，通过清晰的商品分类、便捷的搜索与详情展示、购物车与在线下单、会员注册登录、订单查询和在线留言等功能，满足用户从选购到下单的完整购物需求。</p>
+    <p>本网站为《综合创新实践》课程实训项目，用于完成网站建设、运营与推广的实践教学环节。</p>
+    <div class="contact">联系我们：在线留言页面提交反馈　|　服务时间：周一至周日 9:00–18:00</div>
+  </div>`;
+}
+
+
+function statCard(label,num,unit){
+  return `<div class="stat-card"><div class="label">${label}</div><div class="num">${num}<small>${unit||''}</small></div></div>`;
+}
+function vStats(){
+  const visits=store.get('leju_visits',[]);
+  const clicks=store.get('leju_clicks',{});
+  const orders=store.get('leju_orders',[]);
+  const users=store.get('leju_users',[]);
+
+  const vids=[...new Set(visits.map(v=>v.vid))];
+  const uv=vids.length;
+  const pv=visits.filter(v=>v.event==='浏览页面').length;
+  const addN=visits.filter(v=>v.event==='加入购物车').length;
+  const orderN=orders.length;
+  const gmv=orders.reduce((s,o)=>s+Number(o.total||0),0);
+  const avg=orderN?gmv/orderN:0;
+  const buyers=[...new Set(orders.map(o=>o.vid||o.name))].length;
+  const conv=uv?buyers/uv*100:0;
+
+  const guestVisits=visits.filter(v=>v.user==='游客').length;
+  const memberVisits=visits.filter(v=>v.user!=='游客').length;
+  const buyerNames=new Set(orders.map(o=>o.name));
+  const buyMember=users.filter(u=>buyerNames.has(u.name)).length;
+
+  const clickRank=Object.keys(clicks).map(id=>({g:GOODS.find(x=>x.id===Number(id)),n:clicks[id]}))
+    .filter(x=>x.g).sort((a,b)=>b.n-a.n);
+
+  const hot={};
+  orders.forEach(o=>o.items.forEach(it=>{hot[it.id]=(hot[it.id]||0)+Number(it.qty);}));
+  const hotRank=Object.keys(hot).map(id=>({g:GOODS.find(x=>x.id===Number(id)),qty:hot[id]}))
+    .filter(x=>x.g).sort((a,b)=>b.qty-a.qty);
+
+  const catQty={};
+  orders.forEach(o=>o.items.forEach(it=>{const g=GOODS.find(x=>x.id===it.id);if(g)catQty[g.cat]=(catQty[g.cat]||0)+Number(it.qty);}));
+  const catTotal=Object.values(catQty).reduce((a,b)=>a+b,0)||1;
+
+  const recent=visits.slice(-15).reverse();
+
+  const rankRows=(arr,key,label)=>arr.length?arr.map((x,i)=>`
+    <div class="rank-row"><span>${i+1}. ${esc(x.g.name)}</span><span>${x[key]} ${label}</span></div>`).join(''):'<div class="empty">暂无数据</div>';
+
+  const catRows=Object.keys(CATNAME).filter(c=>catQty[c]).map(c=>{
+    const pct=(catQty[c]/catTotal*100).toFixed(1);
+    return `<div class="cat-bar"><div class="cat-top"><span>${CATNAME[c]}</span><span>${catQty[c]} 件 · ${pct}%</span></div>
+      <div class="track"><div class="fill" style="width:${pct}%"></div></div></div>`;
+  }).join('')||'<div class="empty">暂无订单品类数据</div>';
+
+  app.innerHTML=`
+    <div class="crumb"><a href="#/home">首页</a> / <span>经营数据（站长分析）</span></div>
+    <div class="stat-grid">
+      ${statCard('访客数 UV',uv,'人')}
+      ${statCard('浏览量 PV',pv,'次')}
+      ${statCard('加购次数',addN,'次')}
+      ${statCard('注册用户',users.length,'人')}
+      ${statCard('订单数',orderN,'笔')}
+      ${statCard('成交总额','¥'+gmv.toFixed(2),'')}
+      ${statCard('客单价','¥'+avg.toFixed(2),'')}
+      ${statCard('下单转化率',conv.toFixed(1)+'%','')}
+    </div>
+    <div class="two-col">
+      <div class="box">
+        <h3>用户类型分析</h3>
+        <div class="rank-row"><span>游客访问次数</span><span>${guestVisits} 次</span></div>
+        <div class="rank-row"><span>注册会员访问次数</span><span>${memberVisits} 次</span></div>
+        <div class="rank-row"><span>注册会员总数</span><span>${users.length} 人</span></div>
+        <div class="rank-row"><span>其中已下单会员</span><span>${buyMember} 人</span></div>
+        <div class="rank-row"><span>下单客户数</span><span>${buyers} 人</span></div>
+        <p style="margin-top:14px;font-size:13px;color:var(--muted);line-height:1.8;">用户类型按是否登录区分：未登录记为游客，登录后按会员昵称统计；下单会员依据订单收货人昵称匹配。</p>
+      </div>
+      <div class="box">
+        <h3>商品点击排行</h3>
+        ${rankRows(clickRank,'n','次')}
+      </div>
+    </div>
+    <div class="box" style="margin-bottom:24px;">
+      <h3>订单销售分析</h3>
+      <div class="two-col" style="margin-bottom:0;">
+        <div>
+          <h4 style="margin:10px 0;">热销商品</h4>
+          ${rankRows(hotRank,'qty','件')}
+        </div>
+        <div>
+          <h4 style="margin:10px 0;">品类销售占比</h4>
+          ${catRows}
+        </div>
+      </div>
+    </div>
+    <div class="box">
+      <h3>访问记录明细（最近 15 条）</h3>
+      <table class="mini-table">
+        <tr><th>时间</th><th>用户</th><th>类型</th><th>IP 地址</th><th>页面</th><th>事件</th></tr>
+        ${recent.map(v=>`<tr>
+          <td>${v.time}</td>
+          <td>${esc(v.user)}</td>
+          <td>${v.user==='游客'?'游客':'会员'}</td>
+          <td>${esc(v.ip||'—')}</td>
+          <td>${esc(v.page||'')}</td>
+          <td>${esc(v.event||'')}</td>
+        </tr>`).join('')||'<tr><td colspan="6"><div class="empty">暂无访问记录</div></td></tr>'}
+      </table>
+    </div>`;
+}
+
+/* ============ 路由 ============ */
+const ROUTES={home:vHome,list:vList,detail:vDetail,cart:vCart,order:vOrder,orders:vOrders,login:vLogin,register:vRegister,message:vMessage,about:vAbout,stats:vStats};
+function go(h){location.hash='#/'+h;}
+function doSearch(){const kw=document.getElementById('kw').value.trim();go('list?kw='+encodeURIComponent(kw));}
+function addCart(id){
+  const g=GOODS.find(x=>x.id===id),qty=window._qty||1,cart=getCart();
+  const ex=cart.find(x=>x.id===id);
+  if(ex)ex.qty+=qty;else cart.push({id:g.id,name:g.name,icon:g.icon,img:g.img,price:g.price,qty});
+  saveCart(cart);track('加入购物车','cart',g.id);alert('已加入购物车');go('cart');
+}
+function buyNow(id){
+  const g=GOODS.find(x=>x.id===id);
+  saveCart([{id:g.id,name:g.name,icon:g.icon,img:g.img,price:g.price,qty:window._qty||1}]);
+  track('立即购买','order',g.id);
+  go('order');
+}
+function router(){
+  const {path,params}=parseHash();
+  (ROUTES[path]||vHome)(params);
+  track('浏览页面',path);
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#/'+path));
+  window.scrollTo(0,0);
+}
+fetchIP();
+window.addEventListener('hashchange',router);
+router();
+</script>
+</body>
+</html>
