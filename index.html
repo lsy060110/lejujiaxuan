@@ -193,21 +193,21 @@
 <script>
 /* ============ 数据 ============ */
 const GOODS=[
-  {id:1,cat:'shouna',img:'assets/p1.jpg',name:'多层抽屉收纳柜 桌面杂物整理盒',price:59.9,desc:'多层分类，桌面杂物一目了然，塑料材质轻便耐用，适合办公桌、梳妆台、厨房台面收纳杂物。'},
-  {id:2,cat:'shouna',img:'assets/p2.jpg',name:'折叠收纳箱 衣物被子储物箱',price:49.0,desc:'可折叠设计，换季衣物被子收纳方便，带透气提手，不用时可压扁收纳不占空间。'},
-  {id:3,cat:'shouna',img:'assets/p3.jpg',name:'衣柜分隔收纳盒 袜子内衣整理格',price:29.9,desc:'分格设计，袜子内衣分类收纳，可按需拼接组合，让衣柜更整齐。'},
-  {id:4,cat:'chufang',img:'assets/p4.jpg',name:'不粘炒锅 家用平底煎锅',price:129.0,desc:'不粘涂层，少油烟，电磁炉燃气灶通用，适合日常炒菜煎蛋。'},
-  {id:5,cat:'chufang',img:'assets/p5.jpg',name:'陶瓷餐具套装 家用碗盘碟组合',price:89.0,desc:'简约白瓷，碗盘碟成套，微波炉适用，适合三口之家日常用餐。'},
-  {id:6,cat:'chufang',img:'assets/p6.jpg',name:'不锈钢厨具七件套 锅铲汤勺',price:39.9,desc:'锅铲、汤勺、漏勺等七件套，防锈耐用，带挂孔便于收纳。'},
-  {id:7,cat:'chuangpin',img:'assets/p7.jpg',name:'纯棉四件套 床上用品床单被套',price:159.0,desc:'亲肤纯棉，透气舒适，多花色可选，适合双人床。'},
-  {id:8,cat:'chuangpin',img:'assets/p8.jpg',name:'北欧风抱枕套 沙发靠垫套',price:25.0,desc:'简约素色，沙发床头点缀，含隐形拉链，不含芯。'},
-  {id:9,cat:'chuangpin',img:'assets/p9.jpg',name:'珊瑚绒毛巾 吸水洗脸巾两条装',price:19.9,desc:'柔软吸水，洗脸擦手两用，速干不掉毛。'},
-  {id:10,cat:'zhuangshi',img:'assets/p10.jpg',name:'ins风装饰画 客厅卧室挂画',price:39.0,desc:'简约画面，墙面点缀，含挂钉安装方便。'},
-  {id:11,cat:'zhuangshi',img:'assets/p11.jpg',name:'仿真绿植盆栽 桌面装饰摆件',price:29.9,desc:'无需浇水打理，为房间增添生机，摆放于书桌、窗台。'},
-  {id:12,cat:'zhuangshi',img:'assets/p12.jpg',name:'北欧小夜灯 卧室氛围灯',price:35.0,desc:'暖光柔光，床头起夜照明，USB 供电。'}
+  {id:1,cat:'shouna',img:'p1.jpg',name:'多层抽屉收纳柜 桌面杂物整理盒',price:59.9,desc:'多层分类，桌面杂物一目了然，塑料材质轻便耐用，适合办公桌、梳妆台、厨房台面收纳杂物。'},
+  {id:2,cat:'shouna',img:'p2.jpg',name:'折叠收纳箱 衣物被子储物箱',price:49.0,desc:'可折叠设计，换季衣物被子收纳方便，带透气提手，不用时可压扁收纳不占空间。'},
+  {id:3,cat:'shouna',img:'p3.jpg',name:'衣柜分隔收纳盒 袜子内衣整理格',price:29.9,desc:'分格设计，袜子内衣分类收纳，可按需拼接组合，让衣柜更整齐。'},
+  {id:4,cat:'chufang',img:'p4.jpg',name:'不粘炒锅 家用平底煎锅',price:129.0,desc:'不粘涂层，少油烟，电磁炉燃气灶通用，适合日常炒菜煎蛋。'},
+  {id:5,cat:'chufang',img:'p5.jpg',name:'陶瓷餐具套装 家用碗盘碟组合',price:89.0,desc:'简约白瓷，碗盘碟成套，微波炉适用，适合三口之家日常用餐。'},
+  {id:6,cat:'chufang',img:'p6.jpg',name:'不锈钢厨具七件套 锅铲汤勺',price:39.9,desc:'锅铲、汤勺、漏勺等七件套，防锈耐用，带挂孔便于收纳。'},
+  {id:7,cat:'chuangpin',img:'p7.jpg',name:'纯棉四件套 床上用品床单被套',price:159.0,desc:'亲肤纯棉，透气舒适，多花色可选，适合双人床。'},
+  {id:8,cat:'chuangpin',img:'p8.jpg',name:'北欧风抱枕套 沙发靠垫套',price:25.0,desc:'简约素色，沙发床头点缀，含隐形拉链，不含芯。'},
+  {id:9,cat:'chuangpin',img:'p9.jpg',name:'珊瑚绒毛巾 吸水洗脸巾两条装',price:19.9,desc:'柔软吸水，洗脸擦手两用，速干不掉毛。'},
+  {id:10,cat:'zhuangshi',img:'p10.jpg',name:'ins风装饰画 客厅卧室挂画',price:39.0,desc:'简约画面，墙面点缀，含挂钉安装方便。'},
+  {id:11,cat:'zhuangshi',img:'p11.jpg',name:'仿真绿植盆栽 桌面装饰摆件',price:29.9,desc:'无需浇水打理，为房间增添生机，摆放于书桌、窗台。'},
+  {id:12,cat:'zhuangshi',img:'p12.jpg',name:'北欧小夜灯 卧室氛围灯',price:35.0,desc:'暖光柔光，床头起夜照明，USB 供电。'}
 ];
 const CATNAME={shouna:'收纳整理',chufang:'厨房用具',chuangpin:'床品布艺',zhuangshi:'家居装饰'};
-const CATIMG={shouna:'assets/p1.jpg',chufang:'assets/p4.jpg',chuangpin:'assets/p7.jpg',zhuangshi:'assets/p10.jpg'};
+const CATIMG={shouna:'p1.jpg',chufang:'p4.jpg',chuangpin:'p7.jpg',zhuangshi:'p10.jpg'};
 
 /* ============ 本地存储 ============ */
 const store={
@@ -267,13 +267,13 @@ function vHome(){
           <a class="pill ghost" href="#/about">了解我们</a>
         </div>
       </div>
-      <img class="banner-img" src="assets/banner.jpg" alt="温馨家居客厅">
+      <img class="banner-img" src="banner.jpg" alt="温馨家居客厅">
     </div>
     <div class="section-title"><div class="en">Categories</div><div class="zh">商品分类</div></div>
     <div class="cats">
       ${Object.keys(CATNAME).map(c=>`
         <div class="cat" onclick="go('list?cat=${c}')"><div class="thumb"><img src="${CATIMG[c]}" alt="${CATNAME[c]}"></div><div class="name">${CATNAME[c]}</div></div>`).join('')}
-      <div class="cat" onclick="go('list')"><div class="thumb"><img src="assets/p5.jpg" alt="全部商品"></div><div class="name">全部商品</div></div>
+      <div class="cat" onclick="go('list')"><div class="thumb"><img src="p5.jpg" alt="全部商品"></div><div class="name">全部商品</div></div>
     </div>
     <div class="section-title"><div class="en">Popular</div><div class="zh">热门推荐</div></div>
     <div class="goods">${hot.map(goodsCard).join('')}</div>`;
